@@ -25,8 +25,8 @@ catch 和then不一样，他不会返回一个promise，用于捕获前面代码
 ### promise.allSettled([p1,p2,p3]);
 //等待所有promise状态都发生改变变成最终状态的时候，包装对象会变成 fulfilled 一般用于不关心返回值，只关心结束没结束的场景；
 
-## 思考，promise.all如何防止一个请求返回rejected导致整个包装对象返回reject?
+###  思考，promise.all如何防止一个请求返回rejected导致整个包装对象返回reject?
 
-### 1.这个场景下一般使用promise.allSettled()更加合适；
-### 2.如果一定要是用all,则可以对包装里面每个promise进行catch捕获，promise.all([p1.catch(()=>{return 'fail'}),p2.catch(()=>{return 'fail'}),p3.catch(()=>{return 'fail'})]),
+ * 1.这个场景下一般使用promise.allSettled()更加合适；
+ * 2.如果一定要是用all,则可以对包装里面每个promise进行catch捕获，promise.all([p1.catch(()=>{return 'fail'}),p2.catch(()=>{return 'fail'}),p3.catch(()=>{return 'fail'})]),
    
