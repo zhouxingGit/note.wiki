@@ -9,7 +9,11 @@ async 返回一个promise对象；
 ### 3. axios
 
 ## promise之then 回调函数
-then 返回值是一个promise,他有两个回调函数，第一个回调函数是fulfilled时执行的，第二个是rejected时执行的；* then的链式调用即是利用了then的返回值也是一个promise，可以无限then，可以这里理解 then是一个函数，then的入参是一个promise,输出也是promise；* 当then输入一个 rejected 的时候，如果then有第二个回调函数，同时也有catch（promise.then(()=>{},()=>{console.log('then第二参')})).catch(err=>{console.log('catch')})，会输出'then第二参'，更推荐使用catch捕获而非第二个回调函数，如果没有第二个回调函数，会沿着链往下找catch;
+then 返回值是一个promise,他有两个回调函数，第一个回调函数是fulfilled时执行的，第二个是rejected时执行的；
+* then的链式调用即是利用了then的返回值也是一个promise，可以无限then，可以这里理解 then是一个函数，then的入参是一个promise,输出也是promise；
+* 当then输入一个 rejected 的时候，如果then有第二个回调函数，同时也有catch（promise.then(()=>{},()=>{console.log('then第二参')})).catch(err=>{console.log('catch')})，会输出'then第二参'，更推荐使用catch捕获而非第二个回调函数，如果没有第二个回调函数，会沿着链往下找catch;
+* then的返回值如果是 string，number，{}等这些，都默认为 fulfilled
+
 ## promise之catch 回调函数
 catch 和then不一样，他不会返回一个promise，用于捕获前面代码未处理的异常（有可能被前面的catch或者then的第二个回调函数捕获了）
 ## promise之finally 回调函数
@@ -27,6 +31,6 @@ catch 和then不一样，他不会返回一个promise，用于捕获前面代码
 
 ###  思考，promise.all如何防止一个请求返回rejected导致整个包装对象返回reject?
 
- * 1.这个场景下一般使用promise.allSettled()更加合适；
- * 2.如果一定要是用all,则可以对包装里面每个promise进行catch捕获，promise.all([p1.catch(()=>{return 'fail'}),p2.catch(()=>{return 'fail'}),p3.catch(()=>{return 'fail'})]),
+ * 这个场景下一般使用promise.allSettled()更加合适；
+ * 如果一定要是用all,则可以对包装里面每个promise进行catch捕获，promise.all([p1.catch(()=>{return 'fail'}),p2.catch(()=>{return 'fail'}),p3.catch(()=>{return 'fail'})]),
    
