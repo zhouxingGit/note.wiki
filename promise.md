@@ -16,10 +16,14 @@ catch 和then不一样，他不会返回一个promise，用于捕获前面代码
 不管前面的promise最终状态是什么，都会执行该回调函数
 
 ## promise包装(包装后的返回值都是promise)
-### promise.all([p1,p2,p3]);//所有的promise状态都为fulfilled的时候才返回fulfilled，否则返回rejected;
-### promise.race([p1,p2,p3]);//竞速 谁的状态先改变 状态就是这个改变的最终值，比如p3先变为rejected 则该包装的最终状态就是rejected;
-### promise.any([p1,p2,p3]);//只要有一个状态改变为 fulfilled 则该包装对象改为fulfilled 只有当所有promise都变成rejected 包装对象才变成rejected；
-### promise.allSettled([p1,p2,p3]);//等待所有promise状态都发生改变变成最终状态的时候，包装对象会变成 fulfilled 一般用于不关心返回值，只关心结束没结束的场景；
+### promise.all([p1,p2,p3]);
+//所有的promise状态都为fulfilled的时候才返回fulfilled，否则返回rejected;
+### promise.race([p1,p2,p3]);
+//竞速 谁的状态先改变 状态就是这个改变的最终值，比如p3先变为rejected 则该包装的最终状态就是rejected;
+### promise.any([p1,p2,p3]);
+//只要有一个状态改变为 fulfilled 则该包装对象改为fulfilled 只有当所有promise都变成rejected 包装对象才变成rejected；
+### promise.allSettled([p1,p2,p3]);
+//等待所有promise状态都发生改变变成最终状态的时候，包装对象会变成 fulfilled 一般用于不关心返回值，只关心结束没结束的场景；
 
 ## 思考，promise.all如何防止一个请求返回rejected导致整个包装对象返回reject?
 
