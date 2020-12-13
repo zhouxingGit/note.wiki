@@ -35,7 +35,7 @@
 
 ### 如何防止 CSRF 攻击
 > * 1.在cookie中加入SameSite属性
-> SameSite 选项通常有 Strict、Lax 和 None 三个值。对待第三方来源的cookie的宽松程度；> 
+> SameSite 选项通常有 Strict、Lax 和 None 三个值。对待第三方来源的cookie的宽松程度；
 > * 2.验证请求来源（Origin/Referer）
 > 一般会先验证域名Origin是否同源，如果没有这个字段，则看请求头有没有referer字段，有的话验证资源是否同源，可以设置域名黑白名单；
 > * 3.使用token>
